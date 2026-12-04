@@ -6,7 +6,7 @@ import axios from "axios";
 import "./CheckoutPage.css";
 import "./checkout-header.css";
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart, fetchCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
 
   const [paymentSummary, setPaymentSummary] = useState(null);
@@ -29,7 +29,7 @@ export function CheckoutPage({ cart }) {
     }
 
     fetchPaymentData();
-  }, []);
+  }, [cart]);
 
   return (
     <>
@@ -42,7 +42,7 @@ export function CheckoutPage({ cart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} ></OrderSummary>
+          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} fetchCart={fetchCart}></OrderSummary>
 
           <PaymentSummary paymentSummary={paymentSummary}/>
         </div>
