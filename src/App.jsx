@@ -12,21 +12,20 @@ function App() {
 
   const [cart, setCart] = useState([]);
 
-  useEffect(()=>{
-    const fetchCart = async ()=>{
+  const fetchCart = async ()=>{
     const response = await axios.get('/api/cart-items?expand=product')
       setCart(response.data);
     }
 
+  useEffect(()=>{
     fetchCart();
-
   },[]); 
      
 
   return(
     <Routes>
 
-      <Route index element={<HomePage cart={cart}/>}></Route>
+      <Route index element={<HomePage cart={cart} fetchCart={fetchCart}/>}></Route>
 
       <Route path="checkout" element={<CheckoutPage cart={cart}/>} />
 
